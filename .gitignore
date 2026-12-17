@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local Data & Databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend / Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# ML Model Weights & Training Artifacts
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+checkpoints/
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db
