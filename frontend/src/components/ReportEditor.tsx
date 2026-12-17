@@ -119,11 +119,11 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({ studyId, patientCode
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4">
+    <div className="pacs-panel p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold flex items-center gap-2">
-            <FileText className="h-4 w-4 text-teal-500" />
+            <FileText className="h-4 w-4 text-cyan-500" />
             Structured Clinical Report
           </h3>
           {report && (
@@ -159,7 +159,7 @@ export const ReportEditor: React.FC<ReportEditorProps> = ({ studyId, patientCode
             <button
               onClick={() => handleGenerate(Boolean(report))}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-50 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-cyan-600 text-white hover:bg-cyan-500 disabled:opacity-50 transition"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />
               {report ? "Regenerate AI Draft" : "Generate AI Draft"}

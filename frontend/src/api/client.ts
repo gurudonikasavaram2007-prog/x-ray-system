@@ -62,6 +62,13 @@ export const patientsApi = {
     const { data } = await api.get<PatientDetail>(`/patients/${id}`);
     return data;
   },
+  update: async (
+    id: number,
+    payload: { full_name?: string; sex?: "M" | "F" | "O"; clinical_notes?: string }
+  ) => {
+    const { data } = await api.patch<Patient>(`/patients/${id}`, payload);
+    return data;
+  },
   createVisit: async (
     patientId: number,
     payload: { reason_for_visit: string; clinical_history?: string; visit_date?: string }
@@ -88,7 +95,13 @@ export const studiesApi = {
     const { data } = await api.get<Study>(`/studies/${studyId}`);
     return data;
   },
-  upload: async (patientId: number, visitId: number, viewPosition: string, file: File) => {
+  upload: async (
+    patientId: number,
+    visitId: number,
+    viewPosition: string,
+    file: File,
+    onProgress?: (percent: number) => void
+  ) => {
     const form = new FormData();
     form.append("patient_id", String(patientId));
     form.append("visit_id", String(visitId));
@@ -96,6 +109,11 @@ export const studiesApi = {
     form.append("file", file);
     const { data } = await api.post<Study>("/studies/upload", form, {
       headers: { "Content-Type": "multipart/form-data" },
+      onUploadProgress: (evt) => {
+        if (onProgress && evt.total) {
+          onProgress(Math.round((evt.loaded * 100) / evt.total));
+        }
+      },
     });
     return data;
   },

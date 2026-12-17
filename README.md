@@ -51,10 +51,13 @@ flowchart LR
 
 ## Screenshots
 
-### Radiology Command Center (Dark Mode)
+### Radiology Command Center (Dark PACS Workstation)
 ![Dashboard](docs/screenshots/dashboard.png)
 
-### Study Workspace — Interactive CXR Viewer, Grad-CAM & Structured Report Editor
+### Guided Chest X-Ray Upload & AI Analysis (`/upload`)
+![Guided Upload](docs/screenshots/upload_page.png)
+
+### Study Workspace — Side-by-Side CXR Viewer, Grad-CAM & Structured Report Editor
 ![Study Workspace](docs/screenshots/study_workspace.png)
 
 ### Longitudinal Disease Progression Timeline & Interval Deltas

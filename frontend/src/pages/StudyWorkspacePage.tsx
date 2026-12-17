@@ -61,8 +61,8 @@ export const StudyWorkspacePage: React.FC = () => {
       </div>
 
       {progression && progression.timeline.length >= 2 && (
-        <div className="rounded-xl border border-teal-200 dark:border-teal-900/60 bg-teal-50/70 dark:bg-teal-950/30 px-4 py-3 text-xs text-slate-800 dark:text-slate-200">
-          <span className="font-semibold text-teal-700 dark:text-teal-300 uppercase mr-2">
+        <div className="pacs-panel border-cyan-500/30 px-4 py-3 text-xs text-slate-800 dark:text-slate-200">
+          <span className="font-semibold text-cyan-600 dark:text-cyan-400 uppercase mr-2">
             Prior Comparison:
           </span>
           {progression.summary}

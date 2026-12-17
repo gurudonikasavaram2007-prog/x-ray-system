@@ -26,7 +26,7 @@ export const AuditLogPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-teal-500" />
+            <ShieldCheck className="h-6 w-6 text-cyan-500" />
             Immutable Clinical Audit Trail
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -53,7 +53,7 @@ export const AuditLogPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <div className="pacs-panel overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800/70 uppercase text-slate-500">
@@ -72,7 +72,7 @@ export const AuditLogPage: React.FC = () => {
                   <td className="px-4 py-2.5 font-mono text-slate-500">
                     {new Date(entry.created_at).toISOString()}
                   </td>
-                  <td className="px-4 py-2.5 font-semibold text-teal-600 dark:text-teal-400">
+                  <td className="px-4 py-2.5 font-semibold text-cyan-600 dark:text-cyan-400">
                     {entry.action}
                   </td>
                   <td className="px-4 py-2.5 uppercase">{entry.actor_role}</td>

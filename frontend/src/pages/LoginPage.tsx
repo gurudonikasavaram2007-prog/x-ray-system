@@ -33,21 +33,29 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center px-4 bg-slate-50 dark:bg-slate-950">
-      <div className="w-full max-w-md space-y-6">
+    <div className="relative min-h-screen flex flex-col justify-center items-center px-4 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 hidden dark:block"
+        style={{
+          background:
+            "radial-gradient(ellipse at top, rgba(8, 145, 178, 0.18), transparent 58%)",
+        }}
+      />
+      <div className="relative z-10 w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto h-12 w-12 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-600/20">
+          <div className="mx-auto h-12 w-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center shadow-glow">
             <Activity className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">
-            MedVision <span className="text-teal-500">AI</span>
+            MedVision <span className="text-cyan-500">AI</span>
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Chest X-Ray Analysis &amp; Clinical Reporting Platform
+            PACS Chest X-Ray Workstation &amp; Clinical Reporting
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-5">
+        <div className="pacs-panel p-6 space-y-5">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
@@ -60,7 +68,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 text-sm"
                 />
               </div>
             </div>
@@ -76,13 +84,13 @@ export const LoginPage: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 text-sm"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3 py-2 text-xs text-rose-600 dark:text-rose-300">
+              <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3 py-2 text-xs text-rose-600 dark:text-rose-300">
                 {error}
               </div>
             )}
@@ -90,7 +98,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium transition disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 text-white text-sm font-semibold shadow-glow transition disabled:opacity-50"
             >
               {submitting ? "Signing in..." : "Sign in to Clinical Workspace"}
             </button>
@@ -109,7 +117,7 @@ export const LoginPage: React.FC = () => {
                     setEmail(acc.email);
                     setPassword(acc.pass);
                   }}
-                  className="px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-500 transition"
+                  className="px-2 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-400 transition"
                 >
                   {acc.label}
                 </button>
